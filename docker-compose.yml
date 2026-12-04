@@ -33,21 +33,20 @@ services:
             - TZ=${TZ}
             - GITEA_INSTANCE_URL=${GITEA_RUNNER_INSTANCE_URL}
             - GITEA_RUNNER_REGISTRATION_TOKEN=${GITEA_RUNNER_REGISTRATION_TOKEN}
-            - GITEA_RUNNER_NAME=${GITEA_RUNNER_NAME}
+            - GITEA_RUNNER_NAME={{.Node.Hostname}}
             - GITEA_RUNNER_LABELS=${GITEA_RUNNER_LABELS}
         volumes:
-            - ${APPDATA}/gitea/runner:/data
+            - ${APPDATA}/gitea/runner/{{.Node.Hostname}}:/data
             - /var/run/docker.sock:/var/run/docker.sock
         networks:
             - core_net
         deploy:
-            replicas: 1
+            mode: global
             restart_policy:
                 condition: any
                 delay: 15s
             placement:
-                constraints:
-                    - node.role == manager
+                constraints: [node.platform.os == linux]
                     
 networks:
     core_net:
