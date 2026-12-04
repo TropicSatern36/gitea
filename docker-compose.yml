@@ -1,6 +1,6 @@
 services:
     gitea:
-        image: docker.gitea.com/gitea:1.26.4
+        image: docker.gitea.com/gitea:28.4.0
         environment:
             - USER_UID=${PUID}
             - USER_GID=${PGID}
@@ -26,7 +26,29 @@ services:
             placement:
                 constraints:
                     - node.role == manager
-
+                    
+    gitea-runner:
+        image: docker.io/gitea/act_runner:latest
+        environment:
+            - TZ=${TZ}
+            - GITEA_INSTANCE_URL=${GITEA_RUNNER_INSTANCE_URL}
+            - GITEA_RUNNER_REGISTRATION_TOKEN=${GITEA_RUNNER_REGISTRATION_TOKEN}
+            - GITEA_RUNNER_NAME=${GITEA_RUNNER_NAME}
+            - GITEA_RUNNER_LABELS=${GITEA_RUNNER_LABELS}
+        volumes:
+            - ${APPDATA}/gitea-runner:/data
+            - /var/run/docker.sock:/var/run/docker.sock
+        networks:
+            - core_net
+        deploy:
+            replicas: 1
+            restart_policy:
+                condition: any
+                delay: 15s
+            placement:
+                constraints:
+                    - node.role == manager
+                    
 networks:
     core_net:
         external: true
