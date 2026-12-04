@@ -36,7 +36,7 @@ services:
             - GITEA_RUNNER_NAME=${GITEA_RUNNER_NAME}
             - GITEA_RUNNER_LABELS=${GITEA_RUNNER_LABELS}
         volumes:
-            - ${APPDATA}/gitea-runner:/data
+            - ${APPDATA}/gitea/runner:/data
             - /var/run/docker.sock:/var/run/docker.sock
         networks:
             - core_net
