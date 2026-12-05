@@ -6,7 +6,10 @@ services:
             - USER_GID=${PGID}
             - TZ=${TZ}
         ports:
-            - ${GITEA_SSH_PORT}:22
+            - target: 22
+              published: ${GITEA_SSH_PORT}
+              protocol: tcp
+              mode: host
         volumes:
             - ${APPDATA}/gitea:/data
             - /etc/localtime:/etc/localtime:ro
